@@ -1,6 +1,19 @@
-
 <script setup>
-import { RouterView, RouterLink } from 'vue-router'
+import { RouterView, RouterLink, useRouter } from 'vue-router'
+import api from './services/api'
+import TokenService, { authState } from './services/tokenService'
+
+const router = useRouter()
+
+async function logout() {
+  try {
+    await api.post('/logout')
+  } catch {
+    // Sign out on this device even if the server call fails
+  }
+  TokenService.removeToken()
+  router.push('/login')
+}
 </script>
 
 <template>
@@ -13,8 +26,14 @@ import { RouterView, RouterLink } from 'vue-router'
           <RouterLink to="/">Home</RouterLink>
           <RouterLink to="/about">About</RouterLink>
           <RouterLink to="/properties">Properties</RouterLink>
-          <RouterLink to="/locations">Locations</RouterLink>
-          <RouterLink to="/plots">Plots</RouterLink>
+          <RouterLink v-if="authState && TokenService.hasRole('owner')" to="/landlord">Dashboard</RouterLink>
+
+          <v-btn v-if="!authState" to="/login" color="white" variant="outlined" rounded="pill">
+            Login
+          </v-btn>
+          <v-btn v-else color="white" variant="outlined" rounded="pill" @click="logout">
+            Logout
+          </v-btn>
         </nav>
       </header>
 
@@ -54,6 +73,7 @@ header {
 nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 20px;
 }
 

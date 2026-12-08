@@ -28,14 +28,20 @@ const mapUrl = computed(() =>
     ? `https://www.google.com/maps?q=${encodeURIComponent(property.value.location)}&output=embed`
     : ''
 )
+
+const priceUnit = (type) => {
+  if (type === 'House') return '/ month'
+  if (type === 'Airbnb') return '/ night'
+  return ''
+}
+
+const contactLabel = computed(() =>
+  property.value?.type === 'Airbnb' ? 'Contact Host' : 'Contact Landlord'
+)
 </script>
 
 <template>
   <v-container fluid class="py-8 px-8">
-    <v-btn variant="text" prepend-icon="mdi-arrow-left" to="/properties" class="mb-4">
-      Back to properties
-    </v-btn>
-
     <div v-if="!property" class="text-center pa-8">
       Property not found.
     </div>
@@ -52,15 +58,17 @@ const mapUrl = computed(() =>
 
         <h2 class="text-h5 text-primary mt-4">
           KSh {{ property.price.toLocaleString() }}
-          <span v-if="property.type === 'House'">/ month</span>
+          <span class="text-body-1 text-grey">{{ priceUnit(property.type) }}</span>
         </h2>
 
         <div class="mt-4 d-flex flex-wrap ga-2">
-          <v-chip color="primary">{{ property.type }}</v-chip>
+          <v-chip :color="property.type === 'Airbnb' ? 'orange' : 'primary'">
+            {{ property.type }}
+          </v-chip>
           <v-chip prepend-icon="mdi-clock-outline">{{ marketText }}</v-chip>
           <v-chip v-if="property.bedrooms" prepend-icon="mdi-bed">{{ property.bedrooms }} bedrooms</v-chip>
           <v-chip v-if="property.bathrooms" prepend-icon="mdi-shower">{{ property.bathrooms }} bathrooms</v-chip>
-          <v-chip prepend-icon="mdi-ruler-square">{{ property.size }}</v-chip>
+          <v-chip v-if="property.size" prepend-icon="mdi-ruler-square">{{ property.size }}</v-chip>
         </div>
 
         <h3 class="text-h6 mt-6 mb-2">About this property</h3>
@@ -82,7 +90,7 @@ const mapUrl = computed(() =>
 
         <v-card rounded="lg" class="pa-4 mt-4">
           <h3 class="text-h6 mb-3">Interested?</h3>
-          <v-btn color="primary" block size="large">Contact Landlord</v-btn>
+          <v-btn color="primary" block size="large">{{ contactLabel }}</v-btn>
         </v-card>
       </v-col>
     </v-row>

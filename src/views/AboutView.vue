@@ -14,7 +14,7 @@ function addLandlordAccount() {
 
     <!-- Hero Section -->
     <v-img
-      src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9"
+      src="/Images2/carousel6.jpg"
       height="350"
       cover
       class="d-flex align-center"
@@ -55,7 +55,7 @@ function addLandlordAccount() {
 
         <v-col cols="12" md="6">
           <v-img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+            src="/Images2/carousel8.jpg"
             height="280"
             cover
             rounded="lg"
@@ -138,7 +138,7 @@ function addLandlordAccount() {
         </v-icon>
 
         <h2 class="text-h4 font-weight-bold mt-4">
-          Are You a Landlord?
+          Do You Own Properties?
         </h2>
 
         <p class="text-body-1 text-grey-darken-1 mt-3 mb-6">

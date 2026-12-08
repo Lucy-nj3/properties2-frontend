@@ -36,4 +36,31 @@ export const properties = [
     size: '140 sqm',
     listedDate: '2026-09-20',
   },
+  {
+    id: 4,
+    name: 'Cozy Studio Airbnb',
+    location: 'Westlands, Nairobi',
+    price: 6500,
+    type: 'Airbnb',
+    image: '/Images2/carousel7.jpg',
+    listedDate: '2026-11-15',
+    bedrooms: 1,
+    bathrooms: 1,
+    size: 'Studio, 35 sqm',
+    description: 'A bright, fully furnished studio in Westlands with fast Wi-Fi, a kitchenette and secure parking. Ideal for short business trips or weekend stays.'
+  },
+  {
+    id: 5,
+    name: 'Beachfront Villa Stay',
+    location: 'Diani, Kenya',
+    price: 18000,
+    type: 'Airbnb',
+    image: '/Images2/carousel6.jpg',
+    listedDate: '2026-11-20',
+    bedrooms: 3,
+    bathrooms: 2,
+    size: '3 bedroom villa',
+    description: 'A spacious villa a short walk from Diani Beach, with a private garden, a pool and a fully equipped kitchen. Sleeps up to six guests.'
+  }
+
 ]

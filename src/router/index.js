@@ -7,9 +7,10 @@ import PropertiesPage from '../views/PropertiesPage.vue'
 import AboutView from '../views/AboutView.vue'
 import LandlordDashboard from '@/views/LandlordDashboard.vue'
 import TokenService from '../services/tokenService.js'
-import RegisterPage from '@/views/RegisterPage.vue'
 import OwnerRegistration from '../views/OwnerRegistration.vue'
 import PropertiesDetails from '@/views/PropertiesDetails.vue'
+import HomeView from '../views/HomeView.vue'
+import AddProperty from '../views/AddProperty.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,14 +39,11 @@ const router = createRouter({
       component: SignUp,
       meta: { guestOnly: true },
     },
-
     {
-      path: '/register',
-      name: 'Register',
-      component: RegisterPage,
-      meta: { guestOnly: true },
-    },
-
+  path: '/',
+  name: 'home',
+  component: HomeView,
+},
     {
       path: '/about',
       name: 'About',
@@ -66,17 +64,30 @@ const router = createRouter({
     },
 
     {
+  path: '/landlord/add-property',
+  name: 'AddProperty',
+  component: AddProperty,
+  meta: { requiresAuth: true }
+},
+
+    {
       path: '/owner-registration',
       name: 'ownerRegistration',
       component: OwnerRegistration,
       meta: { requiresAuth: true },
     },
 
-    {
-      path: '/properties/:id',
-      name: 'PropertyDetails',
-      component: PropertiesDetails,
-    },
+   {
+  path: '/properties/:id',
+  name: 'PropertyDetails',
+  component: PropertiesDetails,
+},
+{
+  path: '/add-property',
+  name: 'AddProperty',
+  component: AddProperty,
+  meta: { requiresAuth: true }
+},
 
     {
       path: '/welcome',

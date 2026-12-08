@@ -11,7 +11,7 @@ const properties = ref([
     location: 'Nairobi, Kenya',
     price: 35000,
     type: 'House',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9'
+    image: '/Images2/carousel7.jpg'
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const properties = ref([
     location: 'Kitengela, Kenya',
     price: 2500000,
     type: 'Land',
-    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef'
+    image: '/Images2/carousel5.jpg'
   },
   {
     id: 3,
@@ -27,7 +27,23 @@ const properties = ref([
     location: 'Kilimani, Nairobi',
     price: 45000,
     type: 'House',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c'
+    image: '/Images2/carousel6.jpg'
+  },
+  {
+    id: 4,
+    name: 'Cozy Studio Airbnb',
+    location: 'Westlands, Nairobi',
+    price: 6500,
+    type: 'Airbnb',
+    image: '/Images2/carousel7.jpg'
+  },
+  {
+    id: 5,
+    name: 'Beachfront Villa Stay',
+    location: 'Diani, Kenya',
+    price: 18000,
+    type: 'Airbnb',
+    image: '/Images2/carousel6.jpg'
   }
 ])
 
@@ -44,16 +60,21 @@ const filteredProperties = computed(() => {
     return matchesSearch && matchesType
   })
 })
+
+const priceUnit = (type) => {
+  if (type === 'House') return '/ month'
+  if (type === 'Airbnb') return '/ night'
+  return ''
+}
 </script>
 
-
 <template>
- <v-container fluid class="py-8 px-8">
+  <v-container fluid class="py-8 px-8">
 
     <div class="mb-6">
       <h1 class="text-h4 font-weight-bold">Our Properties</h1>
       <p class="text-grey">
-        Find houses and land that suit your needs.
+        Find houses, Airbnb stays and land that suit your needs.
       </p>
     </div>
 
@@ -76,6 +97,7 @@ const filteredProperties = computed(() => {
       <v-btn value="All">All</v-btn>
       <v-btn value="House">Houses</v-btn>
       <v-btn value="Land">Land</v-btn>
+      <v-btn value="Airbnb">Airbnbs</v-btn>
     </v-btn-toggle>
 
     <!-- Property Cards -->
@@ -107,18 +129,27 @@ const filteredProperties = computed(() => {
 
             <h3 class="text-primary mt-3">
               KSh {{ property.price.toLocaleString() }}
-              <span v-if="property.type === 'House'">
-                / month
-              </span>
+              <span class="text-body-2 text-grey">{{ priceUnit(property.type) }}</span>
             </h3>
 
-            <v-chip class="mt-3" color="primary">
+            <v-chip
+              class="mt-3"
+              :color="property.type === 'Airbnb' ? 'orange' : 'primary'"
+            >
               {{ property.type }}
             </v-chip>
           </v-card-text>
 
           <v-card-actions>
-            <v-btn color="primary" block variant="flat">
+            <v-btn
+              color="primary"
+              block
+              variant="flat"
+              :to="{
+                name: 'PropertyDetails',
+                params: { id: property.id }
+              }"
+            >
               View Details
             </v-btn>
           </v-card-actions>

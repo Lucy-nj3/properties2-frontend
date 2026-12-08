@@ -1,13 +1,26 @@
 
 import api from './api'
+import { ref } from 'vue'
+
+export const authState = ref(!!localStorage.getItem('authToken'))
 
 class TokenService {
+
+  get authState() {
+    return authState
+  }
+
   setToken(token) {
     localStorage.setItem('authToken', token)
+    authState.value = true
   }
 
   setUser(user) {
     localStorage.setItem('user', JSON.stringify(user))
+  }
+
+  setAbilities(abilities) {
+    localStorage.setItem('abilities', JSON.stringify(abilities || []))
   }
 
   getToken() {
@@ -22,14 +35,23 @@ class TokenService {
     }
   }
 
-  removeToken() {
-    localStorage.removeItem('authToken')
-    localStorage.removeItem('user')
-    localStorage.removeItem('abilities')
+  getAbilities() {
+    try {
+      return JSON.parse(localStorage.getItem('abilities')) || []
+    } catch {
+      return []
+    }
   }
 
   isAuthenticated() {
     return !!this.getToken()
+  }
+
+  removeToken() {
+    localStorage.removeItem('authToken')
+    localStorage.removeItem('user')
+    localStorage.removeItem('abilities')
+    authState.value = false
   }
 
   hasRole(roles) {
@@ -45,7 +67,7 @@ class TokenService {
 
   async loadUserInfo() {
     try {
-      const response = await api.get('auth/me')
+     const response = await api.get('/me')
 
       if (response.data.user) {
         this.setUser(response.data.user)

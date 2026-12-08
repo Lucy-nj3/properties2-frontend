@@ -15,20 +15,23 @@
               required
               prepend-inner-icon="mdi-email"
               type="email"
+              autocomplete="email"
             />
 
             <v-text-field
               v-model="password"
-              type=password
+              :type="showPassword ? 'text' : 'password'"
               label="Password"
               required
               prepend-inner-icon="mdi-lock"
+              :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+              autocomplete="current-password"
+              @click:append-inner="showPassword = !showPassword"
             />
 
             <v-row class="mt-4" justify="center" align="center">
-              <v-btn type="button" outlined @click="clear" :disabled="loading">Clear</v-btn>
-              &nbsp; &nbsp;
-              <v-btn class="ms-4" color="primary" type="submit"> Sign in </v-btn>
+              <v-btn type="button" variant="outlined" @click="clear" :disabled="loading">Clear</v-btn>
+              <v-btn class="ms-4" color="primary" type="submit" :loading="loading"> Sign in </v-btn>
             </v-row>
           </v-form>
 
@@ -40,16 +43,15 @@
         </v-card>
       </v-col>
     </v-row>
+
+    <v-snackbar v-model="snackbar" color="error" timeout="4000">{{ error }}</v-snackbar>
   </v-container>
 </template>
+
 <script setup>
 import { ref } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
 import api from '../services/api'
 import TokenService from '../services/tokenService'
-
-const router = useRouter()
-const route = useRoute()
 
 const loading = ref(false)
 const error = ref(null)
@@ -78,8 +80,12 @@ async function login() {
     if (token && userData) {
       TokenService.setToken(token)
       TokenService.setUser(userData)
-      TokenService.setAbilities(userAbilities)
-      window.location.href = '/welcome'
+      // Optional call: works even if tokenService.js has no setAbilities method
+      TokenService.setAbilities?.(userAbilities ?? [])
+
+      // Landlords go to their dashboard, everyone else to the welcome page
+      const isOwner = userData.roles?.includes('owner')
+      window.location.href = isOwner ? '/landlord' : '/welcome'
     } else {
       showError('Invalid response format from server')
     }
