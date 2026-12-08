@@ -1,19 +1,17 @@
+
 <script setup>
-import { RouterView, RouterLink, useRouter } from 'vue-router'
-import api from './services/api'
-import TokenService, { authState } from './services/tokenService'
+import { RouterView, RouterLink } from 'vue-router'
 
-const router = useRouter()
+const isAuthenticated = Boolean(localStorage.getItem('authToken'))
+let currentUser = null
 
-async function logout() {
-  try {
-    await api.post('/logout')
-  } catch {
-    // Sign out on this device even if the server call fails
-  }
-  TokenService.removeToken()
-  router.push('/login')
+try {
+  currentUser = JSON.parse(localStorage.getItem('user') || 'null')
+} catch {
+  currentUser = null
 }
+
+const isOwner = currentUser?.roles?.includes('owner') || false
 </script>
 
 <template>
@@ -26,13 +24,20 @@ async function logout() {
           <RouterLink to="/">Home</RouterLink>
           <RouterLink to="/about">About</RouterLink>
           <RouterLink to="/properties">Properties</RouterLink>
-          <RouterLink v-if="authState && TokenService.hasRole('owner')" to="/landlord">Dashboard</RouterLink>
+          <RouterLink to="/owner-registration">Owner registration</RouterLink>
 
-          <v-btn v-if="!authState" to="/login" color="white" variant="outlined" rounded="pill">
+          <RouterLink v-if="isOwner" to="/landlord">
+            Manage properties
+          </RouterLink>
+
+          <v-btn
+            v-else-if="!isAuthenticated"
+            to="/login"
+            color="white"
+            variant="outlined"
+            rounded="pill"
+          >
             Login
-          </v-btn>
-          <v-btn v-else color="white" variant="outlined" rounded="pill" @click="logout">
-            Logout
           </v-btn>
         </nav>
       </header>
